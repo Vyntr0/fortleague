@@ -1,0 +1,385 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FortLeague Hub</title>
+<meta name="claude:search" content="Website for FortLeague Hub, a gaming Discord community where people find friends and teammates. Bold sticker-style design with chunky outlines: a server invite card, a scrolling feature band, a feature grid, a free premium pass section, an example server layout the bot builds, and a searchable list of bot commands. Buttons join the Discord server or add the FortLeague Gaming bot to any server. Similar to a Discord server or bot landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* Layout: sticker-style tournament poster. Chunky ink borders with hard offset shadows, flat color blocks. Blue leads, coral and sun yellow punctuate. */
+  :root {
+    --bg: #eef2ff; --surface: #ffffff; --surface-2: #dfe7ff; --ink: #0c1233; --muted: #46507d;
+    --blue: #2f5bff; --coral: #ff5a4e; --sun: #ffd23f; --on-coral: #0c1233;
+    --band-bg: #0c1233; --band-fg: #ffd23f; --shadow: #0c1233; --btn-ink: #ffffff;
+    --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0a0e24; --surface: #131941; --surface-2: #1b2358; --ink: #eef1ff; --muted: #a8b1dd;
+    --blue: #5b7dff; --band-bg: #1b2358; --shadow: #000000; --btn-ink: #0a0e24; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #0a0e24; --surface: #131941; --surface-2: #1b2358; --ink: #eef1ff; --muted: #a8b1dd;
+    --blue: #5b7dff; --band-bg: #1b2358; --shadow: #000000; --btn-ink: #0a0e24; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; margin: 0; }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.04; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+  code, .mono { font-family: var(--font-mono); }
+  .wrap { max-width: 1140px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+  .brand svg { width: 38px; height: 38px; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-links a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--muted); }
+  .nav-links a:not(.btn):hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: 2px solid var(--ink); text-decoration: none;
+    font-family: var(--font-display); font-weight: 800; font-size: 1rem; background: var(--blue); color: var(--btn-ink); box-shadow: 4px 4px 0 var(--shadow); transition: transform .12s ease, box-shadow .12s ease; white-space: nowrap; }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+  .btn-sun { background: var(--sun); color: #0c1233; }
+  .btn-ghost { background: var(--surface); color: var(--ink); }
+  .btn-sm { padding: 9px 16px; font-size: .92rem; }
+
+  .card { background: var(--surface); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--shadow); min-width: 0; }
+  .pill { display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: .78rem; letter-spacing: .04em; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--sun); color: #0c1233; }
+
+  footer { border-top: 2px solid var(--ink); padding-block: 30px 56px; margin-top: 40px; color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .foot .brand { color: var(--ink); font-size: 1.05rem; }
+  .foot .brand svg { width: 30px; height: 30px; }
+  .foot a { color: var(--ink); }
+  @media (max-width: 860px) { .nav-links a:not(.btn) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+  .hero { padding-block: 24px 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; padding-top: 28px; }
+  h1 { font-size: clamp(2.8rem, 7.4vw, 5.2rem); font-weight: 800; margin: 18px 0 20px; }
+  h1 .mark { background: linear-gradient(transparent 62%, var(--coral) 62% 92%, transparent 92%); padding-inline: .06em; }
+  .lead { font-size: 1.18rem; color: var(--muted); max-width: 50ch; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .invite { position: relative; overflow: hidden; transform: rotate(1.2deg); }
+  .invite .banner { width: 100%; height: 150px; object-fit: cover; border-bottom: 2px solid var(--ink); }
+  .invite-body { padding: 0 22px 22px; }
+  .avatar { width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--surface); outline: 2px solid var(--ink); margin-top: -44px; object-fit: cover; background: var(--surface-2); }
+  .invite h2 { font-size: 1.7rem; margin: 10px 0 4px; }
+  .invite p { margin: 0 0 14px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tags span { font-family: var(--font-mono); font-weight: 700; font-size: .76rem; border: 2px solid var(--ink); border-radius: 8px; padding: 3px 9px; background: var(--surface-2); }
+  .sticker { position: absolute; right: 8px; top: -16px; transform: rotate(8deg); background: var(--coral); color: var(--on-coral); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 12px; font-family: var(--font-display); font-weight: 800; font-size: .9rem; box-shadow: 3px 3px 0 var(--shadow); z-index: 2; }
+  .hero-side { position: relative; }
+  .lobby { margin: 22px 0 0 -18px; padding: 16px 18px; transform: rotate(-1.6deg); max-width: 330px; position: relative; z-index: 1; }
+  .lobby b { font-family: var(--font-display); font-size: 1.05rem; }
+  .lobby .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; color: var(--muted); font-size: .88rem; }
+  .slots { display: flex; gap: 6px; }
+  .slots i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink); background: var(--blue); }
+  .slots i.open { background: transparent; border-style: dashed; }
+
+  .band { background: var(--band-bg); color: var(--band-fg); border-block: 2px solid var(--ink); overflow: hidden; }
+  .track { display: flex; gap: 36px; width: max-content; padding-block: 14px; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .02em; animation: slide 32s linear infinite; }
+  .track span::after { content: "✦"; margin-left: 36px; color: var(--coral); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  section { padding-block: 76px; }
+  .head { max-width: 680px; margin-bottom: 36px; }
+  h2.big { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin-top: 14px; }
+  .head p { color: var(--muted); font-size: 1.08rem; margin: 14px 0 0; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; padding: 24px; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--ink); background: var(--sun); color: #0c1233; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; margin-bottom: 14px; box-shadow: 3px 3px 0 var(--shadow); }
+  .steps h3 { font-size: 1.3rem; margin-bottom: 6px; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .tile { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .tile .cmd { align-self: flex-start; font-family: var(--font-mono); font-weight: 700; font-size: .85rem; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 3px 10px; }
+  .tile h3 { font-size: 1.5rem; }
+  .tile p { margin: 0; color: var(--muted); }
+  .span3 { grid-column: span 3; } .span2 { grid-column: span 2; }
+  .tile.blue { background: var(--blue); color: #fff; } .tile.blue p { color: #e6ecff; } .tile.blue .cmd { background: #fff; color: #0c1233; }
+  .tile.sun { background: var(--sun); color: #0c1233; } .tile.sun p { color: #3c3510; } .tile.sun .cmd { background: #0c1233; color: #ffd23f; }
+
+  .premium { background: var(--surface-2); border-block: 2px solid var(--ink); }
+  .premium-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .passcard { padding: 26px; position: relative; transform: rotate(-1.4deg); background: var(--sun); color: #0c1233; }
+  .passcard .tear { position: absolute; left: 0; right: 0; top: 98px; border-top: 3px dashed #0c1233; opacity: .5; }
+  .passcard small { font-family: var(--font-mono); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; }
+  .passcard h3 { font-size: 2.3rem; margin: 4px 0 40px; }
+  .passcard ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-weight: 500; }
+  .passcard li::before { content: "★"; margin-right: 10px; color: #ff3b2e; }
+  .passcard .example { margin: 18px 0 0; font-size: .8rem; opacity: .75; }
+  .redeem { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 12px; counter-reset: r; }
+  .redeem li { counter-increment: r; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+  .redeem li::before { content: counter(r); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: var(--font-display); font-weight: 800; }
+  .redeem b { display: block; } .redeem span { color: var(--muted); font-size: .95rem; }
+  .small { color: var(--muted); font-size: .9rem; margin-top: 16px; }
+
+  .build-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .build-grid p { color: var(--muted); font-size: 1.05rem; }
+  .server { max-width: 440px; width: 100%; justify-self: center; background: #0d1230; color: #dfe5ff; padding: 18px 10px; border-color: var(--ink); }
+  .server .top { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 12px; margin-bottom: 8px; border-bottom: 1px solid #2c3670; font-family: var(--font-display); font-weight: 800; }
+  .server .top span { font-family: var(--font-mono); font-weight: 500; font-size: .75rem; color: #8f9bd6; }
+  .server .cat { padding: 12px 12px 4px; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8f9bd6; }
+  .server .ch { padding: 4px 12px; border-radius: 8px; overflow-wrap: anywhere; }
+  .server .ch.on { background: #232c68; color: #fff; }
+  .server .ch.lock { color: #8f9bd6; }
+  .server .note { margin: 14px 12px 0; font-size: .78rem; color: #8f9bd6; }
+
+  .cmd-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 20px; }
+  .cmd-tools input { flex: 1 1 260px; min-width: 0; font: inherit; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
+  .cmd-tools input::placeholder { color: var(--muted); }
+  .cmd-tools span { color: var(--muted); font-size: .9rem; }
+  .cmds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cmds li { display: grid; grid-template-columns: 10.5rem 1fr; gap: 14px; align-items: baseline; padding: 12px 16px; background: var(--surface); border: 2px solid var(--ink); border-radius: 14px; min-width: 0; }
+  .cmds code { color: var(--blue); font-weight: 700; font-size: .9rem; overflow-wrap: anywhere; }
+  .cmds span { color: var(--muted); font-size: .94rem; }
+  .none { display: none; margin: 18px 0 0; color: var(--muted); }
+
+  .cta { background: var(--coral); color: var(--on-coral); border-block: 2px solid var(--ink); text-align: center; }
+  .cta h2 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; }
+  .cta p { max-width: 52ch; margin: 14px auto 26px; font-size: 1.1rem; }
+  .cta .cta-row { justify-content: center; }
+  .cta .btn-ghost { color: #0c1233; background: #fff; }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 24px 28px; }
+  .contact h3 { font-size: 1.4rem; margin-bottom: 4px; } .contact p { margin: 0; color: var(--muted); }
+
+  .music { position: fixed; z-index: 20; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 16px 9px 10px; border-radius: 999px; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; font-family: var(--font-display); font-weight: 800; font-size: .92rem; box-shadow: 4px 4px 0 var(--shadow); }
+  .music-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; }
+  .music-icon svg { width: 13px; height: 13px; fill: currentColor; }
+  .music .i-pause { display: none; } .music[aria-pressed="true"] .i-play { display: none; } .music[aria-pressed="true"] .i-pause { display: block; }
+  @media (max-width: 480px) { .music-text { display: none; } .music { padding: 9px; } }
+
+  @media (max-width: 900px) {
+    .hero-grid, .premium-grid, .build-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .span3, .span2 { grid-column: span 6; }
+    .cmds { grid-template-columns: 1fr; }
+    section { padding-block: 56px; }
+    .invite { transform: none; } .lobby { margin-left: 0; transform: none; }
+  }
+  @media (max-width: 480px) { .cmds li { grid-template-columns: 1fr; gap: 2px; } .cta-row .btn { width: 100%; } .contact .btn { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+</style>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="10" style="fill:var(--blue);stroke:var(--ink)" stroke-width="2.5"/><path d="M23 6.5 11.5 22.5h7.5l-3 11L28.5 17H21z" style="fill:var(--sun);stroke:var(--ink)" stroke-width="2.2" stroke-linejoin="round"/></svg>FortLeague Hub</a>
+      <div class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#premium">Premium</a>
+        <a href="index.html#commands">Commands</a>
+        <a class="btn btn-sun btn-sm" href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <span class="pill">Gaming community on Discord</span>
+        <h1>Find your <span class="mark">squad.</span> Play together.</h1>
+        <p class="lead">FortLeague Hub is a Discord server for gamers who want people to play with. Post what you're playing, find a teammate, win giveaways, and use our all-in-one bot in your own server too.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">Join the server</a>
+          <a class="btn btn-ghost" href="https://discord.com/oauth2/authorize?client_id=1581986214679023678&amp;permissions=1099934297302&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">Add the bot</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <span class="sticker">Free premium 💎</span>
+        <div class="card invite">
+          <img class="banner" src="hub-banner.webp" alt="" width="474" height="248">
+          <div class="invite-body">
+            <img class="avatar" src="hub-icon.webp" alt="" width="84" height="84">
+            <h2>FortLeague Hub</h2>
+            <p>Find friends and buddies to play with.</p>
+            <div class="tags"><span>LFG</span><span>GIVEAWAYS</span><span>TOURNAMENTS</span><span>PREMIUM</span></div>
+            <a class="btn btn-sun" href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">Join this server</a>
+          </div>
+        </div>
+        <div class="card lobby" aria-label="Example looking-for-group post">
+          <b>Roblox squad night</b>
+          <div class="row"><span>Need 2 more · example post</span><span class="slots" aria-hidden="true"><i></i><i></i><i class="open"></i><i class="open"></i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true"><div class="track">
+  <span>Tickets</span><span>Giveaways</span><span>Tournaments</span><span>Looking for group</span><span>Moderation</span><span>Economy</span><span>Premium</span><span>AI chat</span>
+  <span>Tickets</span><span>Giveaways</span><span>Tournaments</span><span>Looking for group</span><span>Moderation</span><span>Economy</span><span>Premium</span><span>AI chat</span>
+</div></div>
+
+<main>
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><span class="pill">How it works</span><h2 class="big">From empty server to ready in three steps</h2></div>
+      <ol class="steps">
+        <li class="card"><h3>Add the bot</h3><p>Pick your server and approve the permissions. It works in any server.</p></li>
+        <li class="card"><h3>Run <code>/setup server</code></h3><p>It builds the channels, roles and panels, and connects every feature.</p></li>
+        <li class="card"><h3>Add your team</h3><p>Give your mods the Staff role, post a ticket panel, and you're live.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="pill">Everything in one bot</span><h2 class="big">One bot. No other bots needed.</h2><p>Slash commands for running a community, plus game tools for the games your members play.</p></div>
+      <div class="bento">
+        <article class="card tile blue span3"><span class="cmd">/ticket</span><h3>Tickets that scale</h3><p>Ticket types with their own buttons, claim and priority, saved transcripts, star ratings and auto-close for quiet tickets.</p></article>
+        <article class="card tile span3"><span class="cmd">/mod</span><h3>Moderation</h3><p>Warns, timeouts, bans, auto-mod, a honeypot channel that traps raiders, and logs staff can trust.</p></article>
+        <article class="card tile span2"><span class="cmd">/coins</span><h3>Economy</h3><p>Daily coins, jobs, slots, blackjack, pets and a shop.</p></article>
+        <article class="card tile sun span2"><span class="cmd">/giveaway</span><h3>Giveaways</h3><p>One-click entry, role requirements, bonus entries and rerolls.</p></article>
+        <article class="card tile span2"><span class="cmd">/bracket</span><h3>Tournaments</h3><p>Knockout brackets you run right in Discord.</p></article>
+        <article class="card tile span3"><span class="cmd">/fortnite</span><h3>Game tools</h3><p>Fortnite shop and stats, CS2, Rocket League and Fall Guys tools, a fair team picker and map veto.</p></article>
+        <article class="card tile span3"><span class="cmd">/panel</span><h3>Panels</h3><p>Verify buttons, role pickers, a help menu, link buttons, suggestions and staff applications.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="premium" class="premium">
+    <div class="wrap premium-grid">
+      <div>
+        <span class="pill">Free premium</span>
+        <h2 class="big">Join the server, get premium</h2>
+        <p class="small" style="margin-top:14px;font-size:1.05rem">It costs nothing. It's a thank-you for being in our community server, and it lasts as long as you stay.</p>
+        <ol class="redeem">
+          <li><div><b>Join the community server</b><span>Use the button below.</span></div></li>
+          <li><div><b>The bot sends you a code</b><span>One-time, by direct message, and it only works for your account.</span></div></li>
+          <li><div><b>Type <code>/premium redeem</code></b><span>Paste the code in any server with the bot.</span></div></li>
+        </ol>
+        <div class="cta-row"><a class="btn btn-sun" href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">Join and get premium</a></div>
+        <p class="small">Leave the server and premium ends. Rejoin and you get a fresh code.</p>
+      </div>
+      <div class="card passcard">
+        <small>Premium pass</small>
+        <h3>Member perks</h3>
+        <div class="tear" aria-hidden="true"></div>
+        <ul>
+          <li>Double daily coins, +50% from work</li>
+          <li>+50% XP from chatting</li>
+          <li>A bonus 750 coins every day</li>
+          <li>Priority tickets and an extra open ticket</li>
+          <li>Your own profile color and title</li>
+          <li>25-item to-do list, no promo tips</li>
+        </ul>
+        <p class="example">Illustration of the perks. Not a real pass.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap build-grid">
+      <div>
+        <span class="pill">New</span>
+        <h2 class="big">Build a whole server with one command</h2>
+        <p>Run <code>/setup server</code> and the bot creates categories, channels named like <code>💬｜chat</code>, a Staff role and a hidden staff area. It posts your rules and a ticket button, then connects welcome, logs, suggestions, counting and AI chat.</p>
+        <p>Nothing is deleted and anything that already exists is reused, so it's safe to run twice. Want less? Choose the starter layout.</p>
+        <div class="cta-row"><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1581986214679023678&amp;permissions=1099934297302&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">Add to your server</a></div>
+      </div>
+      <div class="card server" role="img" aria-label="Example layout: information, community, gaming, voice and a hidden staff area">
+        <div class="top">Your new server <span>/setup server</span></div>
+        <div class="cat">📢｜Information</div><div class="ch">📜｜rules</div><div class="ch">👋｜welcome</div>
+        <div class="cat">💬｜Community</div><div class="ch on"># 💬｜chat</div><div class="ch">💡｜suggestions</div><div class="ch">🔢｜counting</div>
+        <div class="cat">🎮｜Gaming</div><div class="ch">🔍｜find-teammates</div><div class="ch">🪂｜fortnite</div>
+        <div class="cat">🔊｜Voice</div><div class="ch">➕｜Join to Create</div><div class="ch">🎮｜Gaming 1</div>
+        <div class="cat">🛡️｜Staff</div><div class="ch lock">🔒 📋｜bot-logs</div>
+        <p class="note">Example of the full layout.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="commands" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="pill">Commands</span><h2 class="big">Find a command</h2></div>
+      <div class="cmd-tools">
+        <input id="q" type="search" placeholder="Search: ticket, giveaway, ban, coins…" aria-label="Search commands" autocomplete="off">
+        <span id="count">30 commands shown</span>
+      </div>
+      <ul class="cmds" id="cmds">
+        <li data-t="/setup server builds a whole server layout in one go"><code>/setup server</code><span>Builds a whole server layout in one go</span></li>
+        <li data-t="/ticket tickets with types, claim, transcripts and ratings"><code>/ticket</code><span>Tickets with types, claim, transcripts and ratings</span></li>
+        <li data-t="/panel verify, help menu, links, suggestions, apply, premium"><code>/panel</code><span>Verify, help menu, links, suggestions, apply, premium</span></li>
+        <li data-t="/premium redeem your free premium code and perks"><code>/premium</code><span>Redeem your free premium code and perks</span></li>
+        <li data-t="/mod warn, timeout, kick, ban, tempban and a full mod log"><code>/mod</code><span>Warn, timeout, kick, ban, tempban and a full mod log</span></li>
+        <li data-t="/giveaway one-click giveaways with requirements and rerolls"><code>/giveaway</code><span>One-click giveaways with requirements and rerolls</span></li>
+        <li data-t="/lfg post a looking-for-group listing with a join button"><code>/lfg</code><span>Post a looking-for-group listing with a join button</span></li>
+        <li data-t="/coins daily coins, work, slots, blackjack and a shop"><code>/coins</code><span>Daily coins, work, slots, blackjack and a shop</span></li>
+        <li data-t="/pet catch, collect and sell pets"><code>/pet</code><span>Catch, collect and sell pets</span></li>
+        <li data-t="/rank xp, levels and the server leaderboard"><code>/rank</code><span>XP, levels and the server leaderboard</span></li>
+        <li data-t="/fortnite item shop, news, map and player stats"><code>/fortnite</code><span>Item shop, news, map and player stats</span></li>
+        <li data-t="/cs2 cs2 tools and stats"><code>/cs2</code><span>CS2 tools and stats</span></li>
+        <li data-t="/rocketleague rocket league tools"><code>/rocketleague</code><span>Rocket League tools</span></li>
+        <li data-t="/fallguys fall guys tools"><code>/fallguys</code><span>Fall Guys tools</span></li>
+        <li data-t="/teams split players into fair teams"><code>/teams</code><span>Split players into fair teams</span></li>
+        <li data-t="/mapveto run a map veto between two teams"><code>/mapveto</code><span>Run a map veto between two teams</span></li>
+        <li data-t="/bracket knockout tournaments inside discord"><code>/bracket</code><span>Knockout tournaments inside Discord</span></li>
+        <li data-t="/honeypot a trap channel that removes spam bots and raiders"><code>/honeypot</code><span>A trap channel that removes spam bots and raiders</span></li>
+        <li data-t="/automod spam, invite links and banned words"><code>/automod</code><span>Spam, invite links and banned words</span></li>
+        <li data-t="/autorole roles given automatically to new members"><code>/autorole</code><span>Roles given automatically to new members</span></li>
+        <li data-t="/stats live member and boost counters as channels"><code>/stats</code><span>Live member and boost counters as channels</span></li>
+        <li data-t="/apply staff applications with accept and deny buttons"><code>/apply</code><span>Staff applications with accept and deny buttons</span></li>
+        <li data-t="/todo a personal to-do list only you can see"><code>/todo</code><span>A personal to-do list only you can see</span></li>
+        <li data-t="/birthday save birthdays and see who is next"><code>/birthday</code><span>Save birthdays and see who is next</span></li>
+        <li data-t="/suggest members post ideas the community votes on"><code>/suggest</code><span>Members post ideas the community votes on</span></li>
+        <li data-t="/fun 22 fun commands: hugs, roasts, 8ball, memes"><code>/fun</code><span>22 fun commands: hugs, roasts, 8ball, memes</span></li>
+        <li data-t="/game hangman, tic-tac-toe, dice and more"><code>/game</code><span>Hangman, tic-tac-toe, dice and more</span></li>
+        <li data-t="/ai ask, summarize and translate with ai"><code>/ai</code><span>Ask, summarize and translate with AI</span></li>
+        <li data-t="/info server, user, weather, calculator and tools"><code>/info</code><span>Server, user, weather, calculator and tools</span></li>
+        <li data-t="/util reminders, polls, timers and converters"><code>/util</code><span>Reminders, polls, timers and converters</span></li>
+      </ul>
+      <p class="none" id="none">No command matches that. Try a shorter word.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Ready to play?</h2>
+      <p>Hop into the server and say hi. Someone's probably looking for a teammate right now.</p>
+      <div class="cta-row"><a class="btn btn-sun" href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">Join the server</a><a class="btn btn-ghost" href="https://discord.com/oauth2/authorize?client_id=1581986214679023678&amp;permissions=1099934297302&amp;scope=bot%20applications.commands" target="_blank" rel="noopener">Add the bot</a></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="card contact">
+        <div><h3>Questions or help?</h3><p>Message us on TikTok at <strong>@devcryovex</strong> or open a ticket in the server.</p></div>
+        <a class="btn btn-ghost" href="https://tiktok.com/@devcryovex" target="_blank" rel="noopener">Open TikTok</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="10" style="fill:var(--blue);stroke:var(--ink)" stroke-width="2.5"/><path d="M23 6.5 11.5 22.5h7.5l-3 11L28.5 17H21z" style="fill:var(--sun);stroke:var(--ink)" stroke-width="2.2" stroke-linejoin="round"/></svg>FortLeague Hub</a>
+    <span><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · &copy; 2027 FortLeague Hub. Not affiliated with Discord Inc.</span>
+  </div>
+</footer>
+
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Play background music" title="Original loop made for FortLeague Hub">
+  <span class="music-icon" aria-hidden="true"><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M3.5 2h3.5v12H3.5zM9 2h3.5v12H9z"/></svg></span>
+  <span class="music-text" id="musicText">Play music</span>
+</button>
+<script>
+  (function () {
+    var audio = document.getElementById("bgm"), btn = document.getElementById("musicBtn"), text = document.getElementById("musicText");
+    audio.volume = 0.45;
+    function setState(on) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.setAttribute("aria-label", on ? "Pause background music" : "Play background music"); text.textContent = on ? "Pause music" : "Play music"; }
+    btn.addEventListener("click", function () {
+      if (audio.paused) { var p = audio.play(); if (p && p.then) { p.then(function () { setState(true); }, function () { setState(false); }); } else { setState(true); } }
+      else { audio.pause(); setState(false); }
+    });
+    var q = document.getElementById("q"), items = document.querySelectorAll("#cmds li"), count = document.getElementById("count"), none = document.getElementById("none");
+    q.addEventListener("input", function () {
+      var v = q.value.trim().toLowerCase().replace(/^\//, ""), n = 0;
+      items.forEach(function (li) { var hit = !v || li.getAttribute("data-t").indexOf(v) !== -1; li.hidden = !hit; if (hit) n++; });
+      count.textContent = n + (n === 1 ? " command shown" : " commands shown"); none.style.display = n ? "none" : "block";
+    });
+  })();
+</script>
+
+</body></html>

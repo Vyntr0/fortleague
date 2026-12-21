@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>FortLeague Hub terms of service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* Layout: sticker-style tournament poster. Chunky ink borders with hard offset shadows, flat color blocks. Blue leads, coral and sun yellow punctuate. */
+  :root {
+    --bg: #eef2ff; --surface: #ffffff; --surface-2: #dfe7ff; --ink: #0c1233; --muted: #46507d;
+    --blue: #2f5bff; --coral: #ff5a4e; --sun: #ffd23f; --on-coral: #0c1233;
+    --band-bg: #0c1233; --band-fg: #ffd23f; --shadow: #0c1233; --btn-ink: #ffffff;
+    --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0a0e24; --surface: #131941; --surface-2: #1b2358; --ink: #eef1ff; --muted: #a8b1dd;
+    --blue: #5b7dff; --band-bg: #1b2358; --shadow: #000000; --btn-ink: #0a0e24; color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #0a0e24; --surface: #131941; --surface-2: #1b2358; --ink: #eef1ff; --muted: #a8b1dd;
+    --blue: #5b7dff; --band-bg: #1b2358; --shadow: #000000; --btn-ink: #0a0e24; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; margin: 0; }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.04; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+  code, .mono { font-family: var(--font-mono); }
+  .wrap { max-width: 1140px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; }
+  .brand svg { width: 38px; height: 38px; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-links a:not(.btn) { text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--muted); }
+  .nav-links a:not(.btn):hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; border: 2px solid var(--ink); text-decoration: none;
+    font-family: var(--font-display); font-weight: 800; font-size: 1rem; background: var(--blue); color: var(--btn-ink); box-shadow: 4px 4px 0 var(--shadow); transition: transform .12s ease, box-shadow .12s ease; white-space: nowrap; }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+  .btn-sun { background: var(--sun); color: #0c1233; }
+  .btn-ghost { background: var(--surface); color: var(--ink); }
+  .btn-sm { padding: 9px 16px; font-size: .92rem; }
+
+  .card { background: var(--surface); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--shadow); min-width: 0; }
+  .pill { display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: .78rem; letter-spacing: .04em; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--sun); color: #0c1233; }
+
+  footer { border-top: 2px solid var(--ink); padding-block: 30px 56px; margin-top: 40px; color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .foot .brand { color: var(--ink); font-size: 1.05rem; }
+  .foot .brand svg { width: 30px; height: 30px; }
+  .foot a { color: var(--ink); }
+  @media (max-width: 860px) { .nav-links a:not(.btn) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+  .doc { max-width: 780px; margin-inline: auto; padding-block: 36px 24px; }
+  .doc h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); font-weight: 800; margin: 14px 0 8px; }
+  .updated { color: var(--muted); font-size: .95rem; margin: 0 0 22px; }
+  .tldr { padding: 18px 22px; margin-bottom: 30px; background: var(--sun); color: #0c1233; }
+  .tldr b { font-family: var(--font-display); font-size: 1.1rem; }
+  .tldr ul { margin: 8px 0 0; padding-left: 1.2rem; } .tldr li { margin-bottom: 4px; }
+  .doc h2 { font-size: 1.45rem; font-weight: 800; margin: 34px 0 8px; padding-top: 6px; border-top: 2px solid var(--ink); }
+  .doc p, .doc li { color: var(--ink); } .doc li { margin-bottom: 6px; }
+  .doc ul { padding-left: 1.3rem; }
+  .doc code { color: var(--blue); font-size: .92em; font-weight: 700; }
+  .doc a { color: var(--blue); font-weight: 500; }
+  .back { color: var(--muted); font-size: .92rem; text-decoration: none; white-space: nowrap; }
+
+  html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="10" style="fill:var(--blue);stroke:var(--ink)" stroke-width="2.5"/><path d="M23 6.5 11.5 22.5h7.5l-3 11L28.5 17H21z" style="fill:var(--sun);stroke:var(--ink)" stroke-width="2.2" stroke-linejoin="round"/></svg>FortLeague Hub</a>
+      <div class="nav-links">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#premium">Premium</a>
+        <a href="index.html#commands">Commands</a>
+        <a class="btn btn-sun btn-sm" href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+    </nav>
+  <main class="doc">
+    <span class="pill">Legal</span>
+    <h1>Terms of Service</h1>
+    <p class="updated">FortLeague Gaming bot, this website and the FortLeague Hub community &middot; Last updated 21 December 2026</p>
+    <div class="card tldr"><b>The short version</b><ul><li>Use the bot kindly and follow Discord's rules.</li><li>Coins, XP and premium are virtual, free and have no cash value.</li><li>Premium comes from joining our community server and ends if you leave.</li><li>Ticket transcripts go to that server's staff and to you.</li><li>The bot and site are provided as is, so features can change.</li></ul><p style="margin:10px 0 0;font-size:.88rem">This summary is a convenience. The full text below is what applies.</p></div>
+
+    <h2>1. Who we are</h2>
+    <p>The FortLeague Gaming Discord bot (&ldquo;the Bot&rdquo;), this website and the FortLeague Hub community are run by FortLeague Hub (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Contact: TikTok <a href="https://tiktok.com/@devcryovex" target="_blank" rel="noopener">@devcryovex</a> or in the <a href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">FortLeague Hub Discord server</a>.</p>
+
+    <h2>2. Accepting these terms</h2>
+    <p>By adding the Bot to a server, or by using its commands, buttons, panels or chat features, you agree to these Terms. If you don't agree, remove the Bot or stop using it. You must also follow the Discord Terms of Service and Community Guidelines, and you must be at least 13 years old, or the minimum age required in your country to use Discord.</p>
+
+    <h2>3. What the Bot does</h2>
+    <p>The Bot provides community, game, utility, moderation and AI features. These include welcome messages, levels and XP, a virtual coin economy, giveaways, brackets, support tickets (with transcripts and ratings), staff applications, suggestions, reminders, polls, a personal to-do list, a looking-for-group finder, panels (verify, roles, help, links), auto roles, live server-stats channels, auto-moderation, logging, AI chat, game lookups, a premium perk system for our community server, and a setup command that can build a server layout.</p>
+
+    <h2>4. Acceptable use</h2>
+    <p>You agree not to:</p>    <ul><li>use the Bot to harass, threaten, spam or harm others;</li><li>try to break, overload, exploit or reverse engineer the Bot, or abuse its commands to get around limits;</li><li>use the AI features to produce illegal, hateful, sexual or dangerous content, or to share other people's private information;</li><li>use the Bot in any way that breaks Discord's rules or the law;</li><li>use scripts or other bots to farm XP, coins, pets, giveaway entries or premium codes;</li><li>open tickets or send applications to spam or harass staff.</li></ul>    <p>Server owners are responsible for how the Bot is set up in their server, including what it logs and moderates and who is given staff permissions.</p>
+
+    <h2>5. Premium</h2>
+    <p>Premium is a free perk for members of our community server. It is not sold, has no money value and cannot be bought, sold, traded or transferred.</p>    <ul><li>When you join the community server, the Bot sends you a one-time code by direct message. The code works only for your account. Don't share it or try to guess other people's codes.</li><li>Premium lasts while you remain in the community server. If you leave, it ends and the Bot tells you by direct message. If you rejoin you get a new code.</li><li>We may change, add or remove premium perks, or end a person's premium (for example for abuse), at any time.</li><li>Premium can also be given by hand by us for a set time or without an end date.</li></ul>
+
+    <h2>6. Server setup tools</h2>
+    <p>Commands such as <code>/setup server</code>, <code>/setup auto</code>, <code>/stats setup</code>, <code>/panel</code> and <code>/autorole</code> can create channels, roles and messages in a server. They only run when a person with the right permissions uses them, and <code>/setup server</code> asks for confirmation first. It never deletes existing channels, but you are responsible for what you choose to build and for checking the result. Review the permissions the Bot creates, especially for staff and private areas.</p>
+
+    <h2>7. Tickets and applications</h2>
+    <p>When a ticket closes, a text transcript of the ticket channel is sent to the server's staff log channel (if one is set) and to the person who opened it. Staff in that server can read tickets and applications. Don't put passwords or other sensitive information in a ticket. Ticket ratings are optional.</p>
+
+    <h2>8. Virtual items and giveaways</h2>
+    <p>Coins, XP, levels, pets and premium perks are virtual and for fun only. They have no real-world value, can't be bought, sold or exchanged for money, Robux or anything else, and may be reset or removed at any time, for example to fix bugs or deal with abuse. Giveaways are run by the server staff who start them, and prizes are their responsibility. Giveaways are not sponsored or endorsed by Discord.</p>
+
+    <h2>9. AI features</h2>
+    <p>AI replies are generated automatically by third-party models. They may be wrong, odd or inappropriate, so don't rely on them for medical, legal, financial or safety decisions. Don't send passwords, tokens or sensitive personal information to the Bot. Messages sent to the AI features are processed by third-party providers, as explained in the Privacy Policy.</p>
+
+    <h2>10. Tips and links</h2>
+    <p>The Bot may occasionally show a short tip, which can include a link to our community server. Server administrators can turn these off with <code>/setup ads</code>, and premium members don't see them.</p>
+
+    <h2>11. Moderation and removal</h2>
+    <p>We may block users or servers from using the Bot, or remove their data, at any time and without notice, especially if these Terms are broken. Server administrators can remove the Bot whenever they want.</p>
+
+    <h2>12. Availability and backups</h2>
+    <p>The Bot and this website are provided free and &ldquo;as is&rdquo;. We don't promise they will always be online, free of errors, or keep your data forever. We keep automatic backups to help recover from problems, but we can't guarantee that every piece of data can be restored. Features may change or be removed at any time.</p>
+
+    <h2>13. Limits of liability</h2>
+    <p>To the fullest extent allowed by law, we aren't liable for any loss or damage from your use of the Bot or website, including lost data, lost virtual items, lost premium perks or downtime. Nothing here limits any rights you have under law that can't be excluded.</p>
+
+    <h2>14. Changes</h2>
+    <p>We may update these Terms from time to time. The &ldquo;Last updated&rdquo; date will change. Continuing to use the Bot after an update means you accept it.</p>
+
+    <h2>15. Contact</h2>
+    <p>Questions or concerns: TikTok <a href="https://tiktok.com/@devcryovex" target="_blank" rel="noopener">@devcryovex</a> or in the <a href="https://discord.gg/9ycC8X9BJ7" target="_blank" rel="noopener">FortLeague Hub Discord server</a>.</p>
+
+  </main>
+</div>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="10" style="fill:var(--blue);stroke:var(--ink)" stroke-width="2.5"/><path d="M23 6.5 11.5 22.5h7.5l-3 11L28.5 17H21z" style="fill:var(--sun);stroke:var(--ink)" stroke-width="2.2" stroke-linejoin="round"/></svg>FortLeague Hub</a>
+    <span><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · &copy; 2027 FortLeague Hub. Not affiliated with Discord Inc.</span>
+  </div>
+</footer>
+</body>
+</html>
